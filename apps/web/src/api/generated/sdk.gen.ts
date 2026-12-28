@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses } from './types.gen';
+import type { ChatWithAssistantData, ChatWithAssistantErrors, ChatWithAssistantResponses, CreateAgendaEventData, CreateAgendaEventErrors, CreateAgendaEventResponses, CreateTaskData, CreateTaskErrors, CreateTaskResponses, DeleteTaskData, DeleteTaskErrors, DeleteTaskResponses, HealthData, HealthResponses, ListAgendaData, ListAgendaErrors, ListAgendaResponses, ListEmailsData, ListEmailsErrors, ListEmailsResponses, ListTasksData, ListTasksResponses, UpdateAgendaEventData, UpdateAgendaEventErrors, UpdateAgendaEventResponses, UpdateTaskData, UpdateTaskErrors, UpdateTaskResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -25,3 +25,101 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * service answers. ``degraded`` when one does not; the response is 200 either way.
  */
 export const health = <ThrowOnError extends boolean = false>(options?: Options<HealthData, ThrowOnError>): RequestResult<HealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({ url: '/api/health', ...options });
+
+/**
+ * List Agenda
+ *
+ * List events starting today on the primary Google Calendar.
+ */
+export const listAgenda = <ThrowOnError extends boolean = false>(options?: Options<ListAgendaData, ThrowOnError>): RequestResult<ListAgendaResponses, ListAgendaErrors, ThrowOnError> => (options?.client ?? client).get<ListAgendaResponses, ListAgendaErrors, ThrowOnError>({ url: '/api/v1/agenda', ...options });
+
+/**
+ * Create Agenda Event
+ *
+ * Create an event directly in Google Calendar.
+ */
+export const createAgendaEvent = <ThrowOnError extends boolean = false>(options: Options<CreateAgendaEventData, ThrowOnError>): RequestResult<CreateAgendaEventResponses, CreateAgendaEventErrors, ThrowOnError> => (options.client ?? client).post<CreateAgendaEventResponses, CreateAgendaEventErrors, ThrowOnError>({
+    url: '/api/v1/agenda',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Update Agenda Event
+ *
+ * Update an event directly in Google Calendar.
+ */
+export const updateAgendaEvent = <ThrowOnError extends boolean = false>(options: Options<UpdateAgendaEventData, ThrowOnError>): RequestResult<UpdateAgendaEventResponses, UpdateAgendaEventErrors, ThrowOnError> => (options.client ?? client).patch<UpdateAgendaEventResponses, UpdateAgendaEventErrors, ThrowOnError>({
+    url: '/api/v1/agenda/{event_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Chat With Assistant
+ *
+ * Ask the personal assistant a question.
+ */
+export const chatWithAssistant = <ThrowOnError extends boolean = false>(options: Options<ChatWithAssistantData, ThrowOnError>): RequestResult<ChatWithAssistantResponses, ChatWithAssistantErrors, ThrowOnError> => (options.client ?? client).post<ChatWithAssistantResponses, ChatWithAssistantErrors, ThrowOnError>({
+    url: '/api/v1/assistant',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List Emails
+ *
+ * List recent inbox threads with sender and subject only.
+ */
+export const listEmails = <ThrowOnError extends boolean = false>(options?: Options<ListEmailsData, ThrowOnError>): RequestResult<ListEmailsResponses, ListEmailsErrors, ThrowOnError> => (options?.client ?? client).get<ListEmailsResponses, ListEmailsErrors, ThrowOnError>({ url: '/api/v1/emails', ...options });
+
+/**
+ * List Tasks
+ *
+ * List the signed-in user's tasks.
+ */
+export const listTasks = <ThrowOnError extends boolean = false>(options?: Options<ListTasksData, ThrowOnError>): RequestResult<ListTasksResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListTasksResponses, unknown, ThrowOnError>({ url: '/api/v1/tasks', ...options });
+
+/**
+ * Create Task
+ *
+ * Create a task for the signed-in user.
+ */
+export const createTask = <ThrowOnError extends boolean = false>(options: Options<CreateTaskData, ThrowOnError>): RequestResult<CreateTaskResponses, CreateTaskErrors, ThrowOnError> => (options.client ?? client).post<CreateTaskResponses, CreateTaskErrors, ThrowOnError>({
+    url: '/api/v1/tasks',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Task
+ *
+ * Delete a task.
+ */
+export const deleteTask = <ThrowOnError extends boolean = false>(options: Options<DeleteTaskData, ThrowOnError>): RequestResult<DeleteTaskResponses, DeleteTaskErrors, ThrowOnError> => (options.client ?? client).delete<DeleteTaskResponses, DeleteTaskErrors, ThrowOnError>({ url: '/api/v1/tasks/{task_id}', ...options });
+
+/**
+ * Update Task
+ *
+ * Update a task title or completion state.
+ */
+export const updateTask = <ThrowOnError extends boolean = false>(options: Options<UpdateTaskData, ThrowOnError>): RequestResult<UpdateTaskResponses, UpdateTaskErrors, ThrowOnError> => (options.client ?? client).patch<UpdateTaskResponses, UpdateTaskErrors, ThrowOnError>({
+    url: '/api/v1/tasks/{task_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});

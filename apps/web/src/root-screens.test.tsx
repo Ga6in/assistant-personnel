@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   RouterProvider,
   createMemoryHistory,
@@ -81,8 +82,11 @@ const renderRoot = (
     history: createMemoryHistory(),
   });
 
+  const queryClient = new QueryClient();
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <RootScreensContext value={source}>{children}</RootScreensContext>
+    <QueryClientProvider client={queryClient}>
+      <RootScreensContext value={source}>{children}</RootScreensContext>
+    </QueryClientProvider>
   );
 
   render(<RouterProvider router={router} />, { wrapper });
@@ -111,22 +115,8 @@ describe("the root screens", () => {
     expect(screen.getByText("Rien ne se trouve à cette adresse.")).toBeTruthy();
   });
 
-  test("a source's own screens replace the plain ones, given the words and the paths", async () => {
-    const source = french({
-      NotFound: ({ texts }) => <h1>{`404 · ${texts.notFound}`}</h1>,
-      Starter: ({ texts, appName, paths }) => (
-        <h1>{`${texts.starterEyebrow} · ${appName} · ${paths.file}`}</h1>
-      ),
-    });
-
-    renderRoot(NotFound, source, { locale: "fr" });
-    await screen.findByRole("heading", { name: "404 · Page introuvable" });
-
-    cleanup();
-    renderRoot(home(), source, { locale: "fr" });
-    // The app's name is the build's (`APP_NAME`, which an app's `.env` may set).
-    await screen.findByRole("heading", {
-      name: /^Pour commencer · .+ · apps\/web\/src\/routes\/index\.tsx$/u,
-    });
+  test("the index route renders the personal dashboard", async () => {
+    renderRoot(home(), french(), { locale: "fr" });
+    await screen.findByRole("heading", { name: "Mon organisation" });
   });
 });

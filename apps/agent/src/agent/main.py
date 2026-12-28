@@ -23,9 +23,30 @@ import agent as package
 #   fields = assemble(package)
 #   fields["environment"] = agents.MistralSandbox(access="full")
 #   agent = agents.Agent(..., **fields)
+_DENIED_TOOLS = (
+    "gmail.create_draft",
+    "gmail.send_email",
+    "gmail.send_draft",
+    "gmail.label_thread",
+    "gmail.unlabel_thread",
+    "gmail.label_message",
+    "gmail.unlabel_message",
+    "gmail.create_label",
+    "gmail.update_label",
+    "gmail.delete_label",
+    "google_calendar.create_event",
+    "google_calendar.update_event",
+    "google_calendar.delete_event",
+    "google_calendar.respond_to_event",
+)
+
 agent = agents.Agent(
     model=agent_env.agent_model,
     name=agent_env.agent_name,
-    description="Answers with the tools, connectors and skills of the app's installed capabilities.",
+    description="Assistant personnel pour les e-mails, l’agenda et les tâches.",
+    permission_policy=agents.PermissionPolicy(
+        default="allow",
+        rules=(agents.PermissionRule(tools=_DENIED_TOOLS, decision="deny"),),
+    ),
     **assemble(package),
 )
