@@ -20,6 +20,8 @@ dependencies = [
     # Mirrors the toolkit's `[fastapi]` extra: the CLI installs toolkits without extras.
     "pydantic>=2.14.1",
     "uvicorn[standard]>=0.54",
+    "agent",
+    "mistralai-agents==1.2.1",
 ]
 
 [build-system]
@@ -35,6 +37,7 @@ dev = [
 utils = { workspace = true }
 db = { workspace = true }
 env = { workspace = true }
+agent = { workspace = true }
 
 [tool.uv.build-backend]
 # The distribution is `api-app`, so the default module path would be `src/api_app`.

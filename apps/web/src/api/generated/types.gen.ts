@@ -5,6 +5,100 @@ export type ClientOptions = {
 };
 
 /**
+ * AgendaEventCreate
+ */
+export type AgendaEventCreate = {
+    /**
+     * Endtime
+     */
+    endTime: string;
+    /**
+     * Starttime
+     */
+    startTime: string;
+    /**
+     * Summary
+     */
+    summary: string;
+    /**
+     * Timezone
+     */
+    timeZone?: string | null;
+};
+
+/**
+ * AgendaEventUpdate
+ */
+export type AgendaEventUpdate = {
+    /**
+     * Endtime
+     */
+    endTime?: string | null;
+    /**
+     * Starttime
+     */
+    startTime?: string | null;
+    /**
+     * Summary
+     */
+    summary?: string | null;
+    /**
+     * Timezone
+     */
+    timeZone?: string | null;
+};
+
+/**
+ * AgendaResponse
+ */
+export type AgendaResponse = {
+    /**
+     * Events
+     */
+    events: Array<CalendarEvent>;
+};
+
+/**
+ * AssistantRequest
+ */
+export type AssistantRequest = {
+    /**
+     * Message
+     */
+    message: string;
+};
+
+/**
+ * AssistantResponse
+ */
+export type AssistantResponse = {
+    /**
+     * Response
+     */
+    response: string;
+};
+
+/**
+ * CalendarEvent
+ */
+export type CalendarEvent = {
+    end: EventTime;
+    /**
+     * Htmllink
+     */
+    htmlLink?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    start: EventTime;
+    /**
+     * Summary
+     */
+    summary?: string | null;
+};
+
+/**
  * DependencyStatus
  */
 export type DependencyStatus = {
@@ -16,6 +110,56 @@ export type DependencyStatus = {
      * Reachable
      */
     reachable?: boolean | null;
+};
+
+/**
+ * EmailSummary
+ */
+export type EmailSummary = {
+    /**
+     * Date
+     */
+    date?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Sender
+     */
+    sender: string;
+    /**
+     * Subject
+     */
+    subject: string;
+};
+
+/**
+ * EventTime
+ */
+export type EventTime = {
+    /**
+     * Date
+     */
+    date?: string | null;
+    /**
+     * Datetime
+     */
+    dateTime?: string | null;
+    /**
+     * Timezone
+     */
+    timeZone?: string | null;
+};
+
+/**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
 };
 
 /**
@@ -38,6 +182,84 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * TaskCreate
+ */
+export type TaskCreate = {
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
+ * TaskResponse
+ */
+export type TaskResponse = {
+    /**
+     * Completed
+     */
+    completed: boolean;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * TaskUpdate
+ */
+export type TaskUpdate = {
+    /**
+     * Completed
+     */
+    completed?: boolean | null;
+    /**
+     * Title
+     */
+    title?: string | null;
+};
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +275,260 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type ListAgendaData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Timezone
+         */
+        timeZone?: string;
+        /**
+         * Date
+         */
+        date?: string | null;
+    };
+    url: '/api/v1/agenda';
+};
+
+export type ListAgendaErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListAgendaError = ListAgendaErrors[keyof ListAgendaErrors];
+
+export type ListAgendaResponses = {
+    /**
+     * Successful Response
+     */
+    200: AgendaResponse;
+};
+
+export type ListAgendaResponse = ListAgendaResponses[keyof ListAgendaResponses];
+
+export type CreateAgendaEventData = {
+    body: AgendaEventCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/agenda';
+};
+
+export type CreateAgendaEventErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateAgendaEventError = CreateAgendaEventErrors[keyof CreateAgendaEventErrors];
+
+export type CreateAgendaEventResponses = {
+    /**
+     * Successful Response
+     */
+    201: CalendarEvent;
+};
+
+export type CreateAgendaEventResponse = CreateAgendaEventResponses[keyof CreateAgendaEventResponses];
+
+export type UpdateAgendaEventData = {
+    body: AgendaEventUpdate;
+    path: {
+        /**
+         * Event Id
+         */
+        event_id: string;
+    };
+    query?: never;
+    url: '/api/v1/agenda/{event_id}';
+};
+
+export type UpdateAgendaEventErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateAgendaEventError = UpdateAgendaEventErrors[keyof UpdateAgendaEventErrors];
+
+export type UpdateAgendaEventResponses = {
+    /**
+     * Successful Response
+     */
+    200: CalendarEvent;
+};
+
+export type UpdateAgendaEventResponse = UpdateAgendaEventResponses[keyof UpdateAgendaEventResponses];
+
+export type ChatWithAssistantData = {
+    body: AssistantRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/assistant';
+};
+
+export type ChatWithAssistantErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ChatWithAssistantError = ChatWithAssistantErrors[keyof ChatWithAssistantErrors];
+
+export type ChatWithAssistantResponses = {
+    /**
+     * Successful Response
+     */
+    200: AssistantResponse;
+};
+
+export type ChatWithAssistantResponse = ChatWithAssistantResponses[keyof ChatWithAssistantResponses];
+
+export type ListEmailsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Query
+         */
+        query?: string;
+        /**
+         * Pagesize
+         */
+        pageSize?: number;
+    };
+    url: '/api/v1/emails';
+};
+
+export type ListEmailsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListEmailsError = ListEmailsErrors[keyof ListEmailsErrors];
+
+export type ListEmailsResponses = {
+    /**
+     * Response List Emails
+     *
+     * Successful Response
+     */
+    200: Array<EmailSummary>;
+};
+
+export type ListEmailsResponse = ListEmailsResponses[keyof ListEmailsResponses];
+
+export type ListTasksData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/tasks';
+};
+
+export type ListTasksResponses = {
+    /**
+     * Response List Tasks
+     *
+     * Successful Response
+     */
+    200: Array<TaskResponse>;
+};
+
+export type ListTasksResponse = ListTasksResponses[keyof ListTasksResponses];
+
+export type CreateTaskData = {
+    body: TaskCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/tasks';
+};
+
+export type CreateTaskErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateTaskError = CreateTaskErrors[keyof CreateTaskErrors];
+
+export type CreateTaskResponses = {
+    /**
+     * Successful Response
+     */
+    201: TaskResponse;
+};
+
+export type CreateTaskResponse = CreateTaskResponses[keyof CreateTaskResponses];
+
+export type DeleteTaskData = {
+    body?: never;
+    path: {
+        /**
+         * Task Id
+         */
+        task_id: string;
+    };
+    query?: never;
+    url: '/api/v1/tasks/{task_id}';
+};
+
+export type DeleteTaskErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteTaskError = DeleteTaskErrors[keyof DeleteTaskErrors];
+
+export type DeleteTaskResponses = {
+    /**
+     * Response Delete Task
+     *
+     * Successful Response
+     */
+    200: {
+        [key: string]: boolean;
+    };
+};
+
+export type DeleteTaskResponse = DeleteTaskResponses[keyof DeleteTaskResponses];
+
+export type UpdateTaskData = {
+    body: TaskUpdate;
+    path: {
+        /**
+         * Task Id
+         */
+        task_id: string;
+    };
+    query?: never;
+    url: '/api/v1/tasks/{task_id}';
+};
+
+export type UpdateTaskErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateTaskError = UpdateTaskErrors[keyof UpdateTaskErrors];
+
+export type UpdateTaskResponses = {
+    /**
+     * Successful Response
+     */
+    200: TaskResponse;
+};
+
+export type UpdateTaskResponse = UpdateTaskResponses[keyof UpdateTaskResponses];
